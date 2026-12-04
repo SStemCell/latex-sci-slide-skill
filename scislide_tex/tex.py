@@ -275,17 +275,17 @@ def _preamble(deck):
     )
 
 
-def _logo_block(deck, kind="content"):
-    lg = C.theme()["logo"]
-    if not lg.get("show", True):
+def _logo_block(logo):
+    """logo 由 scislide_tex.logo.render() 给出：已按形状/尺寸合成好，这里只负责放。"""
+    if not logo or not logo.get("rel"):
         return ""
     cw = C.theme()["canvas"]["width_mm"]
-    d = float(lg["diameter_mm"])
-    right = float(lg["right_mm"])
-    top = float(lg["top_mm"])
+    d = float(logo["size_mm"])
+    right = float(logo["right_mm"])
+    top = float(logo["top_mm"])
     return (r"\begin{textblock*}{%smm}(%smm,%smm)"
             r"\includegraphics[width=%smm]{%s}\end{textblock*}" %
-            (C.n(d + 1), C.n(cw - right - d), C.n(top), C.n(d), lg["file"]))
+            (C.n(d + 1), C.n(cw - right - d), C.n(top), C.n(d), logo["rel"]))
 
 
 def _frame_content(page, fits, warns, pno=1):
@@ -322,7 +322,7 @@ def _frame_content(page, fits, warns, pno=1):
     return out
 
 
-def serialize(deck, fits=None):
+def serialize(deck, fits=None, logo=None):
     """deck -> .tex 文本。返回 (tex, warns)。"""
     fits = fits or {}
     warns = []
@@ -353,13 +353,13 @@ def serialize(deck, fits=None):
         if kind == "cover":
             parts.append(r"\begin{frame}{~}")
             parts.append(r"\titlepage")
-            lg = _logo_block(deck, "cover")
+            lg = _logo_block(logo)
             if lg:
                 parts.append(lg)
             parts.append(r"\end{frame}")
         elif kind == "section":
             parts.append(r"\begin{frame}{%s}" % (page.get("title") or ""))
-            parts.append(_logo_block(deck, "content"))
+            parts.append(_logo_block(logo))
             parts.append(r"\vspace*{8mm}\begin{center}"
                          r"{\color[HTML]{%s}\fontsize{%s}{%s}\selectfont\bfseries %s}\end{center}" %
                          (C.color("brand"), C.n(C.size("section")), C.n(C.size("section") * 1.2),
@@ -371,7 +371,7 @@ def serialize(deck, fits=None):
             parts.append(r"\end{frame}")
         elif kind == "thanks":
             parts.append(r"\begin{frame}{~}")
-            parts.append(_logo_block(deck, "content"))
+            parts.append(_logo_block(logo))
             parts.append(r"\vspace*{14mm}\begin{center}{\fontsize{%s}{%s}\selectfont\calligra %s}\end{center}" %
                          (C.n(C.size("thanks")), C.n(C.size("thanks") * 1.2), page.get("title", "Thanks!")))
             parts.append(r"\end{frame}")
@@ -381,7 +381,7 @@ def serialize(deck, fits=None):
                 warns.append("第 %d 页标题过长（>34 字），标题栏可能换行压到正文" % i)
             parts.append(r"\begin{frame}{%s}" % title)
             parts += _frame_content(page, fits, warns, i)
-            lg = _logo_block(deck, "content")
+            lg = _logo_block(logo)
             if lg:
                 parts.append(lg)
             parts.append(r"\end{frame}")

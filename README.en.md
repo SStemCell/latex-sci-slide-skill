@@ -43,7 +43,8 @@ measured height and blocks stop overlapping when the text changes.
   jump-to-source-line, overlay the rendered PDF for comparison.
 - **Guard rails**: `check` reports out-of-bounds / overlap / header collision; stale-tab protection;
   hand-edited `.tex` is never silently overwritten.
-- **Themeable**: colour, badge, fonts, sizes and margins live in `config/theme.json`.
+- **Any badge**: circle / square / rounded, 6–20 mm, your own PNG/JPG/PDF, applied to every page at once.
+- **Themeable**: colour, fonts, sizes and margins live in `config/theme.json`.
 
 ## Install
 
@@ -114,7 +115,8 @@ scripts/                launcher scripts, badge generator
 | Change | Where |
 |---|---|
 | Brand colour | `config/theme.json` → `colors.brand` **and** `\definecolor{scibrand}` in `template/scislide.sty` |
-| Badge | replace `template/pic/mark_navy.png` (circular, transparent, ≥600 px) or change `logo.file` |
+| Badge | workbench "徽标 → 换图片…", or replace `template/pic/mark_navy.png` / change `logo.file` |
+| Badge shape & size | workbench badge panel (circle/square/rounded, 6–20 mm) → `deck.json` → `meta.logo` |
 | Fonts | `config/theme.json` → `fonts` |
 | Type scale / margins | `config/theme.json` → `sizes` / `layout` |
 

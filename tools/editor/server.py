@@ -40,6 +40,7 @@ sys.path.insert(0, SKILL_ROOT)
 
 from scislide_tex import build as builder          # noqa: E402
 from scislide_tex import config as cfg            # noqa: E402
+from scislide_tex import logo as logo_mod          # noqa: E402
 from scislide_tex import outline as outline_mod    # noqa: E402
 
 PROJECT = None
@@ -213,6 +214,34 @@ def _store_image(src):
     return "figures/" + name, w, h
 
 
+LOGO_EXT = (".png", ".jpg", ".jpeg", ".pdf")
+
+
+def _store_logo(src):
+    """把用户选的徽标拷进 <项目>/pic，返回相对路径。同名不同内容不覆盖，另起编号。"""
+    src = os.path.abspath(src)
+    if not os.path.isfile(src):
+        raise RuntimeError("文件不存在：%s" % src)
+    ext = os.path.splitext(src)[1].lower()
+    if ext not in LOGO_EXT:
+        raise RuntimeError("徽标只支持 %s" % " / ".join(LOGO_EXT))
+    try:
+        _img_size(src)                       # 打不开的图提前报错，别等到编译
+    except Exception as e:
+        raise RuntimeError("这张图读不出来：%s" % e)
+    dstdir = os.path.join(PROJECT, "pic")
+    os.makedirs(dstdir, exist_ok=True)
+    name, i = "logo" + ext, 1
+    while os.path.exists(os.path.join(dstdir, name)):
+        dst = os.path.join(dstdir, name)
+        if _same_file(src, dst):
+            return "pic/" + name
+        name = "logo-%d%s" % (i, ext)
+        i += 1
+    shutil.copy2(src, os.path.join(dstdir, name))
+    return "pic/" + name
+
+
 def _preview(rel, dpi=170):
     """画布用的位图预览。PDF 用 pymupdf 渲第一页（并落盘缓存），其余原样返回。"""
     src = _safe(PROJECT, rel)
@@ -270,7 +299,7 @@ def _tex_text():
         with open(path, encoding="utf-8") as f:
             return f.read(), True
     deck = builder.load(PROJECT)
-    tex, _ = builder.make_tex(deck)
+    tex, _ = builder.make_tex(deck, project_dir=PROJECT)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(tex)
@@ -444,7 +473,7 @@ def _safe(base, rel):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "latex-sci-slide/1.0"
+    server_version = "latex-sci-slide/1.1"
 
     def log_message(self, fmt, *a):
         pass
@@ -508,7 +537,12 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/deck":
             return self._json(builder.load(PROJECT), headers={"X-Deck-Rev": _deck_rev()})
         if p == "/api/meta":
+            try:
+                deck_now = builder.load(PROJECT)
+            except Exception:
+                deck_now = {}
             return self._json({"project": PROJECT, "pid": os.getpid(), "theme": cfg.theme(),
+                               "logo": logo_mod.cfg(deck_now),
                                "handEdited": builder.tex_state(PROJECT).get("edited", False),
                                "pdf": _pdf_info()})
         if p == "/api/outline":
@@ -518,6 +552,16 @@ class Handler(BaseHTTPRequestHandler):
                 with open(path, encoding="utf-8") as f:
                     txt = f.read()
             return self._json({"ok": True, "file": "大纲.md", "text": txt})
+        if p == "/api/logo":
+            try:
+                info = logo_mod.render(PROJECT, builder.load(PROJECT))
+            except Exception:
+                info = None
+            if not info or not info.get("abs"):
+                self.send_error(404)
+                return
+            return self._file(info["abs"], "image/png")
+
         if p == "/api/line":
             try:
                 pno = int((q.get("p") or ["0"])[0])
@@ -586,7 +630,7 @@ class Handler(BaseHTTPRequestHandler):
 
             if p == "/api/tex":
                 deck = self._jsonbody()
-                tex, warns = builder.make_tex(deck)
+                tex, warns = builder.make_tex(deck, project_dir=PROJECT)
                 return self._json({"tex": tex, "warnings": warns})
 
             if p == "/api/build":
@@ -640,6 +684,24 @@ class Handler(BaseHTTPRequestHandler):
                     "选择要插入的图片",
                     "图片与矢量图 (*.pdf;*.png;*.jpg;*.jpeg)|*.pdf;*.png;*.jpg;*.jpeg|"
                     "PDF 矢量图 (*.pdf)|*.pdf|位图 (*.png;*.jpg)|*.png;*.jpg|所有文件 (*.*)|*.*"))
+
+            if p == "/api/logo/pick":
+                return self._json(_pick_file(
+                    "选择徽标图片（圆形/方形会自动裁切）",
+                    "图片与矢量图 (*.png;*.jpg;*.jpeg;*.pdf)|*.png;*.jpg;*.jpeg;*.pdf|"
+                    "PNG (*.png)|*.png|PDF 矢量图 (*.pdf)|*.pdf|所有文件 (*.*)|*.*"))
+
+            if p == "/api/logo":
+                body = self._jsonbody()
+                try:
+                    rel = _store_logo(body.get("src") or "")
+                except Exception as e:
+                    return self._json({"ok": False, "error": str(e)})
+                with _LOCK:
+                    deck = builder.load(PROJECT)
+                    deck.setdefault("meta", {}).setdefault("logo", {})["file"] = rel
+                    builder.save(PROJECT, deck)
+                return self._json({"ok": True, "path": rel, "rev": _deck_rev()})
 
             if p == "/api/image":
                 body = self._jsonbody()

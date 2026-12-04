@@ -38,7 +38,8 @@ deck.json（内容）  →  浏览器工作台（拖毫米坐标）  →  out/de
 - **矢量图优先**：`\includegraphics` 直接吃 PDF，matplotlib 存 PDF 即可，缩放不糊。
 - **可视化工作台**：拖拽/八向缩放/0.5mm 吸附、改字号对齐、逐格改表格、换图、看源码行号、真渲染对照。
 - **防呆**：`check` 报越界/重叠/压标题栏；过期标签页 409 保护；手改 tex 不被静默覆盖。
-- **可换外观**：主题色、徽标、字体、字号、版心全在 `config/theme.json`，不用改引擎。
+- **徽标随便换**：圆形 / 方形 / 圆角一键切换，6–20mm 拖滑杆，可上传自己的图（PNG/JPG/PDF），全篇同步。
+- **可换外观**：主题色、字体、字号、版心全在 `config/theme.json`，不用改引擎。
 
 ## 预览
 
@@ -150,7 +151,8 @@ demo/
 | 想改 | 改哪里 |
 |---|---|
 | 主题色 | `config/theme.json` → `colors.brand`，并同步 `template/scislide.sty` 的 `\definecolor{scibrand}` |
-| 徽标 | 替换 `template/pic/mark_navy.png`（圆形、透明底、≥600px）；或改 `logo.file` |
+| 徽标 | 工作台「徽标 → 换图片…」；或替换 `template/pic/mark_navy.png`、改 `logo.file` |
+| 徽标形状/大小 | 工作台「徽标」面板（圆形/方形/圆角 + 6–20mm），写入 `deck.json` 的 `meta.logo` |
 | 字体 | `config/theme.json` → `fonts` |
 | 字号 / 版心 | `config/theme.json` → `sizes` / `layout` |
 

@@ -14,18 +14,35 @@
     "para_gap": 2.0
   },
   "logo": {
-    "_说明": "右上角徽标：深蓝圆底 + 浅蓝环 + 白色图形，已预合成为一张 PNG（900px），LaTeX 只负责放置。换成你单位/课题组的标记时，保持圆形、透明底、边长 ≥ 600px 即可。",
+    "_说明": "右上角徽标。shape: circle/square/rounded/none；size_mm 是直径或边长；file 可换成任意 PNG/JPG/PDF（工作台「换图片」会自动拷进项目 pic/）；bg 填颜色则铺底形（如 1A2A6B），ring 填颜色则描边，pad 是图在形状内的留白比例（默认 0，铺满；徽标本身留白多时再调大）。",
     "file": "pic/mark_navy.png",
-    "diameter_mm": 12.5,
+    "shape": "circle",
+    "size_mm": 12.5,
     "right_mm": 5.0,
     "top_mm": 1.5,
-    "show": true
+    "show": true,
+    "bg": "",
+    "ring": "",
+    "pad": 0
   },
   "fonts": {
     "_说明": "按顺序取第一个系统里装了的字体；最后一项无条件使用。换字体只改这里，不用动 tex.py。",
-    "cjk": ["KaiTi", "Kaiti SC", "STKaiti", "Noto Serif CJK SC", "Source Han Serif SC"],
-    "latin": ["Times New Roman", "TeX Gyre Termes", "Liberation Serif"],
-    "math": ["TeX Gyre Termes Math", "Latin Modern Math"]
+    "cjk": [
+      "KaiTi",
+      "Kaiti SC",
+      "STKaiti",
+      "Noto Serif CJK SC",
+      "Source Han Serif SC"
+    ],
+    "latin": [
+      "Times New Roman",
+      "TeX Gyre Termes",
+      "Liberation Serif"
+    ],
+    "math": [
+      "TeX Gyre Termes Math",
+      "Latin Modern Math"
+    ]
   },
   "sizes": {
     "_说明": "全篇唯一一套字号。16:9 的 160×90mm 画布上，正文 11.5pt 与 PPT 24pt 的视觉占比相当。",
@@ -39,10 +56,22 @@
     "cover_title": 20.0,
     "cover_sub": 12.0,
     "range": {
-      "title": [12.0, 16.0],
-      "body": [10.0, 13.0],
-      "table": [7.5, 10.5],
-      "note": [6.5, 9.0]
+      "title": [
+        12.0,
+        16.0
+      ],
+      "body": [
+        10.0,
+        13.0
+      ],
+      "table": [
+        7.5,
+        10.5
+      ],
+      "note": [
+        6.5,
+        9.0
+      ]
     }
   },
   "line": {

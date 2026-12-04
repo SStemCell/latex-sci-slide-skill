@@ -19,9 +19,16 @@ const LOC=new Map();          // "页:块" -> {line,end,code}
 const PENDING=new Set();
 let srcCache=null;
 const $ = id => document.getElementById(id);
-/* 主题参数（/api/meta 带回）：徽标路径与主色都从 theme.json 读，不在前端写死 */
-const THEME_LOGO = () => (THEME&&THEME.logo&&THEME.logo.file)||"pic/mark_navy.png";
+/* 主题参数（/api/meta 带回）：徽标与主色都从 theme.json / deck.meta.logo 读，不在前端写死 */
+let logoT=0;                       // 徽标预览的缓存戳：改形状/换图后自增
 const BRAND = () => "#"+(((THEME&&THEME.colors&&THEME.colors.brand)||"3434B4"));
+/* 生效中的徽标参数：theme 默认 ← deck.meta.logo 覆盖（与引擎 logo.cfg 同序） */
+function logoCfg(){
+  const t=(THEME&&THEME.logo)||{}, o=(deck&&deck.meta&&deck.meta.logo)||{};
+  const c=Object.assign({shape:"circle",size_mm:12.5,right_mm:5,top_mm:1.5,show:true,file:"pic/mark_navy.png"},t);
+  Object.keys(o).forEach(k=>{ if(o[k]!==null && o[k]!==undefined) c[k]=o[k]; });
+  return c;
+}
 
 /* ---------- 小工具 ---------- */
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -263,10 +270,14 @@ function chrome(){
     bar.innerHTML="<div class='t'>"+label+"</div>";
     frag.appendChild(bar);
   }
-  const img=document.createElement("img");
-  img.src="/"+THEME_LOGO();
-  img.style.cssText="position:absolute;right:5mm;top:2mm;width:13.5mm;height:13.5mm;pointer-events:none";
-  frag.appendChild(img);
+  const lc=logoCfg();
+  if(lc.show!==false){
+    const img=document.createElement("img");
+    img.src="/api/logo?t="+logoT;
+    const sz=+(lc.size_mm||12.5), rt=+(lc.right_mm!=null?lc.right_mm:5), tp=+(lc.top_mm!=null?lc.top_mm:1.5);
+    img.style.cssText="position:absolute;right:"+rt+"mm;top:"+tp+"mm;width:"+sz+"mm;height:"+sz+"mm;pointer-events:none";
+    frag.appendChild(img);
+  }
   const foot=document.createElement("div"); foot.className="chrome foot";
   foot.innerHTML="<div class='r1'><span>"+esc(meta.author)+"</span><span>"+esc(meta.institute)+"</span></div>"+
     "<div class='r2'><span>"+esc(meta.title)+"</span><span>"+(pi+1)+" / "+deck.pages.length+"</span></div>";
@@ -409,6 +420,21 @@ function renderPageInsp(){
      '<div class="fld w"><label>日期</label><input data-mf="date" value="'+attr(meta.date||"")+'"></div>'+
      '<div class="hint">改一次，封面与全篇页脚（左下作者、右下单位）同步变。</div></div>';
 
+  const lc=logoCfg();
+  const shapes=[["circle","圆形"],["square","方形"],["rounded","圆角"]];
+  h+='<div class="card"><div class="ttl2">徽标 <span class="badge">全篇同步</span></div>'+
+     '<div class="fld w"><label>形状</label><div class="seg" style="flex:1">'+
+       shapes.map(([v,n])=>'<button data-shape="'+v+'" class="'+((lc.shape||"circle")===v?"on":"")+'">'+n+'</button>').join("")+
+     '</div></div>'+
+     '<div class="fld w"><label>大小</label>'+
+       '<input type="range" min="6" max="20" step="0.5" data-lsize value="'+(+(lc.size_mm||12.5))+'">'+
+       '<span class="u" id="lsize">'+(+(lc.size_mm||12.5)).toFixed(1)+'mm</span></div>'+
+     '<div class="chk"><label><input type="checkbox" data-lshow '+(lc.show!==false?"checked":"")+'> 显示徽标</label></div>'+
+     '<div class="tools"><button data-t="logo-pick">换图片…</button>'+
+       '<button data-t="logo-reset" class="sm">恢复默认</button></div>'+
+     '<div class="hint">改形状/大小/图片，全篇所有页同步；图片会拷进项目 <code>pic/</code>。'+
+     '大于 13.5mm 会压到正文区（体检会报），需要同时把 <code>layout.body_top</code> 下移。</div></div>';
+
   h+='<div class="card"><div class="ttl2">排版 <span class="badge">交回 LaTeX</span></div>'+
      '<div class="tools"><button data-t="al-page" class="pri">LaTeX 自动排版本页</button></div>'+
      '<div class="tools"><button data-t="al-all">整篇自动排版</button></div>'+
@@ -490,9 +516,24 @@ function bindPageInsp(el){
       renderSlide(); scheduleSave();
     });
   });
+  el.querySelectorAll("[data-shape]").forEach(b=>{
+    b.onclick=()=>setLogo({shape:b.dataset.shape});
+  });
+  const lsz=el.querySelector("[data-lsize]");
+  if(lsz) lsz.addEventListener("input",()=>{
+    deck.meta=deck.meta||{};
+    deck.meta.logo=Object.assign({},deck.meta.logo||{},{size_mm:+lsz.value});
+    const lab=$("lsize"); if(lab) lab.textContent=(+lsz.value).toFixed(1)+"mm";
+    renderSlide(); scheduleSave();
+  });
+  const lsh=el.querySelector("[data-lshow]");
+  if(lsh) lsh.onchange=()=>setLogo({show:lsh.checked});
+
   el.querySelectorAll("[data-t]").forEach(btn=>{
     btn.onclick=()=>{
       const t=btn.dataset.t;
+      if(t==="logo-pick") return pickLogo();
+      if(t==="logo-reset") return setLogo(null, true);
       if(t==="al-page") return autoLayout([pi+1]);
       if(t==="al-all")  return autoLayout("all");
       if(t==="textmode"){ textMode=true; renderInsp(); return; }
@@ -641,6 +682,28 @@ function bindBlockInsp(el){
     if(t==="col+") b.rows.forEach(r=>r.push(""));
     if(t==="col-"&&b.rows[0].length>1) b.rows.forEach(r=>r.pop());
     renderSlide(); renderInsp(); save();});
+}
+
+/* ---------- 徽标 ---------- */
+async function setLogo(patch, reset){
+  deck.meta=deck.meta||{};
+  if(reset) delete deck.meta.logo;
+  else deck.meta.logo=Object.assign({},deck.meta.logo||{},patch||{});
+  renderInsp(); renderSlide();
+  await save();
+  logoT=Date.now(); renderSlide();
+}
+async function pickLogo(){
+  const r=await (await fetch("/api/logo/pick",{method:"POST"})).json();
+  if(!r.ok) return toast(r.error||"没有选择文件", true);
+  const j=await (await fetch("/api/logo",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({src:r.path})})).json();
+  if(!j.ok) return toast("载入失败："+(j.error||""), true);
+  if(j.rev) deckRev=j.rev;
+  deck.meta=deck.meta||{};
+  deck.meta.logo=Object.assign({},deck.meta.logo||{},{file:j.path});
+  logoT=Date.now(); renderInsp(); renderSlide();
+  toast("已换徽标："+String(j.path).split("/").pop());
 }
 
 async function applyImage(src){

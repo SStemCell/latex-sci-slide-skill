@@ -2,6 +2,19 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] — 2026-12-04
+
+### 徽标可配置（全篇同步）
+
+- 形状：`circle` / `square` / `rounded` / `none`，工作台一键切换，写入 `deck.json` 的 `meta.logo`。
+- 尺寸：`size_mm` 6–20mm，滑杆实时预览；位置仍由 `right_mm` / `top_mm` 控制。
+- 自定义图片：工作台「换图片…」弹系统对话框，PNG/JPG/**PDF 矢量**均可；文件自动拷进项目
+  `pic/`，同名不同内容不覆盖（`logo-2.png` 依次编号）。
+- 合成：新增 `scislide_tex/logo.py`，按形状/底色/描边/留白预合成到 `out/.logo/`，
+  画布与 PDF 共用同一张 PNG；缓存按源图字节 + 参数哈希，内容不变不重算。
+- 新增接口：`GET /api/logo`（合成图预览）、`POST /api/logo`（换图）、`POST /api/logo/pick`（系统对话框）。
+- 兼容：旧字段 `diameter_mm` 仍可用；未配置时行为与 1.0.0 完全一致。
+
 ## [1.0.0] — 2026-12-04
 
 首次公开发布。

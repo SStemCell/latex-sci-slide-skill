@@ -1,6 +1,6 @@
 ---
 name: latex-sci-slide
-version: 1.0.0
+version: 1.1.0
 description: >
   【LaTeX 出稿 · 科研汇报】把组会/答辩/学术报告做成 PDF：先写内容（deck.json）→
   在可视化工作台里拖版式（毫米坐标）→ 一次编译出 LaTeX 排版的 PDF。
@@ -65,6 +65,7 @@ python <skill>/deck.py check <项目目录>        # 体检：越界 / 重叠 / 
 | **改文字 / 看大纲** | 「文字」 | 一页所有文字块列成一列直接改；`大纲.md` 保存时自动重写 |
 | **元素 → 源码行** | 「源码」 | 显示该块在 `out/deck.tex` 的第几行，可只读查看，也可拉起 IDE 改 |
 | **换图** | 选中图片块 →「图片」 | 弹系统文件对话框选图，自动复制进 `figures/` 并重设高度；**支持 PDF 矢量图** |
+| **徽标形状/大小/换图** | 「徽标」 | 圆形/方形/圆角一键切换、6–20mm 拖滑杆、上传自己的图；**全篇所有页同步** |
 | 保存 | `Ctrl/Cmd+S` | 立刻落盘并提示（平时输入 0.5s 自动存） |
 | 打开 PDF | 顶栏右侧 | 刷新页面也会扫 `out/deck.pdf` 恢复按钮与"编译于几点"；文件不在就报错 |
 | 拖拽左侧页列表调整页序 | 左侧 | 或点 ▲▼；切「真渲染对照」把 PDF 叠在画布下核对 |
@@ -203,7 +204,8 @@ python <skill>/deck.py build <项目>     # 编译时再报一次，并给实测
 | 想改 | 改哪里 |
 |---|---|
 | 主题色 | `config/theme.json` → `colors.brand`；**同时**改 `template/scislide.sty` 的 `\definecolor{scibrand}` |
-| 右上角徽标 | 替换 `template/pic/mark_navy.png`（圆形、透明底、≥600px）；或改 `logo.file` |
+| 右上角徽标 | 工作台「徽标 → 换图片…」；或替换 `template/pic/mark_navy.png`、改 `logo.file` |
+| 徽标形状/大小 | 工作台「徽标」面板（写入 `deck.json` 的 `meta.logo`）；或改 `config/theme.json` 的 `logo.shape` / `logo.size_mm` |
 | 字体 | `config/theme.json` → `fonts.cjk` / `fonts.latin` / `fonts.math`（候选链，自动退让） |
 | 字号 | `config/theme.json` → `sizes`（有区间限制，越界会被夹回） |
 | 版心 / 页脚 | `config/theme.json` → `layout` |

@@ -15,6 +15,7 @@ import subprocess
 import time
 
 from . import config as C
+from . import logo as logo_mod
 from .tex import serialize
 
 ROOT = C.ROOT
@@ -31,14 +32,18 @@ STAMP = ".texsrc.json"
 PDFSTAMP = ".pdfsrc.json"
 
 
-def make_tex(deck, fits=None):
+def make_tex(deck, fits=None, project_dir=None):
     """deck -> 最终要编译的 .tex 文本。
 
     build() 与工作台共用同一条路径，保证「源码里看到第几行」与真正编译的文件逐行一致。
+    project_dir 给了才会把徽标按形状/尺寸预合成到 out/.logo/；没给就沿用原始文件。
     """
     if fits is None:
         fits = deck.get("meta", {}).get("fits", {})
-    tex, warns = serialize(deck, fits)
+    logo = logo_mod.render(project_dir, deck) if project_dir else logo_mod.info(deck)
+    tex, warns = serialize(deck, fits, logo=logo)
+    if logo and logo.get("warn"):
+        warns.append(logo["warn"])
     tex = tex.replace(r"\begin{document}",
                       "\\begin{document}\n" + _GUARD + "\n" +
                       r"\setcounter{totalframenumber}{%d}" % len(deck.get("pages", [])), 1)
@@ -194,7 +199,7 @@ def build(project_dir, dpi=140, do_pdf=True, persist=True, _retry=True):
 
     deck = load(project_dir)
     fits = deck.get("meta", {}).get("fits", {})
-    tex, warns = make_tex(deck, fits)
+    tex, warns = make_tex(deck, fits, project_dir)
 
     # 本次排版用了多高（页号:块号 -> mm）
     lay = {}
