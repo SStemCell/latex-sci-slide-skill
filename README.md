@@ -55,9 +55,9 @@ deck.json（内容）  →  浏览器工作台（拖毫米坐标）  →  out/de
 
 ```bash
 # WorkBuddy / Claude Code 等读取 SKILL.md 的客户端
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git ~/.workbuddy/skills/latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
 # 或
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git ~/.claude/skills/latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git ~/.claude/skills/latex-sci-slide
 ```
 
 之后在任意会话里说「用 latex-sci-slide 做个组会汇报」即可。
@@ -65,8 +65,8 @@ git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git ~/.claude/skills/la
 ### 方式二：当命令行工具用
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git
-cd latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git
+cd latex-sci-slide-skill
 pip install -r requirements.txt
 python deck.py init demo        # 建一个带示例内容的工程
 python deck.py build demo       # 出 PDF

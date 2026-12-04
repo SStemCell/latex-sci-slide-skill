@@ -51,9 +51,9 @@ measured height and blocks stop overlapping when the text changes.
 ### As an AI skill (recommended)
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git ~/.workbuddy/skills/latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
 # or
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git ~/.claude/skills/latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git ~/.claude/skills/latex-sci-slide
 ```
 
 Any client that reads `SKILL.md` will pick it up on the next session.
@@ -61,8 +61,8 @@ Any client that reads `SKILL.md` will pick it up on the next session.
 ### As a CLI
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/latex-sci-slide.git
-cd latex-sci-slide
+git clone https://github.com/SStemCell/latex-sci-slide-skill.git
+cd latex-sci-slide-skill
 pip install -r requirements.txt
 python deck.py init demo
 python deck.py build demo

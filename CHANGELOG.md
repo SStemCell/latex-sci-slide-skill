@@ -56,4 +56,5 @@
 - 主题色、徽标、字体、字号、版心集中在 `config/theme.json`。
 - `scripts/make_badge.py` 可重新生成中性徽标（改 `--brand` 换色）。
 
-[1.0.0]: https://github.com/YOUR_GITHUB/latex-sci-slide/releases/tag/v1.0.0
+[1.1.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.1.0
+[1.0.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.0.0
