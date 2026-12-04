@@ -44,19 +44,25 @@ git checkout dev
 4. `git merge --no-ff dev` 到 `main`，打 tag 并推送
 5. GitHub 上建 Release，正文粘贴 CHANGELOG 对应小节，可附 `demo/out/deck.pdf`
 
-## 与私用 skill 的同步约定
+## 双版同步：私有版 → 本地仓库 → 云端
 
-本仓库是**脱敏后的公开版本**，外观中性（无院校标识）。私用版本可能带单位徽标、配色。
+私用版（带单位标识、配色）是日常工作版；本仓库是脱敏公开版，也是唯一的对外出口。
+一次改动按这个顺序走，不要跳步：
 
-- 引擎（`scislide_tex/`、`tools/editor/`）的改动**两边都要有**：先在本仓库改，再同步回私用版本，
-  或反过来——但每次只认一个方向，别让两份各自演化。
-- 私用差异应当**只落在配置层**：`config/theme.json` 的 `colors.brand`、`logo.file`，
-  以及 `deck.json` 的 `meta.logo`。这些不需要进本仓库。
-- 提交前自查，别把单位信息带进来：
+1. **在私用版改**，跑通 `init` / `build` / `check`；
+2. **同步到本仓库**（本地工作区，先不提交）：引擎与文档的改动都要过来，
+   单位相关差异只留在 `config/theme.json` 的 `colors.brand` / `logo.*` 与 `deck.json` 的 `meta.logo`，这些不进本仓库；
+3. **在 `dev` 上提交**，再 `git push` 到 GitHub（云同步）；
+4. 需要对外发布时，`dev` 合并到 `main` 并打 tag。
+
+反向（先在本仓库改，再回灌私用版）也允许，但**同一次改动只走一个方向**，
+改完立刻同步另一份，别让两份各自演化。
+
+提交前自查，别把单位信息带进来：
 
 ```bash
-grep -rniE "大学|学院|研究所|university|institute" --include="*.md" --include="*.json" \
-  --include="*.py" --include="*.sty" . | grep -v "institute"   # meta.institute 是字段名，正常
+grep -rniE "大学|学院|研究所|university" --include="*.md" --include="*.json" \
+  --include="*.py" --include="*.sty" . 
 ```
 
 ## 不要提交

@@ -473,7 +473,7 @@ def _safe(base, rel):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "latex-sci-slide/1.1"
+    server_version = "latex-sci-slide/1.1.1"
 
     def log_message(self, fmt, *a):
         pass

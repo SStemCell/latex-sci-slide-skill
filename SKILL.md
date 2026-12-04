@@ -1,6 +1,6 @@
 ---
 name: latex-sci-slide
-version: 1.1.0
+version: 1.1.1
 description: >
   【LaTeX 出稿 · 科研汇报】把组会/答辩/学术报告做成 PDF：先写内容（deck.json）→
   在可视化工作台里拖版式（毫米坐标）→ 一次编译出 LaTeX 排版的 PDF。

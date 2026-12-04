@@ -2,6 +2,14 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] — 2026-12-04
+
+### 文档
+
+- 中英文 README 重写：补工作台实机截图、三步流程（大纲 → 排版 → 出稿）的 AI/人分工、
+  理工科研场景的痛点对照表、语言切换入口。
+- `CONTRIBUTING.md` 明确双版同步顺序：私有版改动 → 先同步本地仓库 → 再 push 云端。
+
 ## [1.1.0] — 2026-12-04
 
 ### 徽标可配置（全篇同步）
@@ -56,5 +64,6 @@
 - 主题色、徽标、字体、字号、版心集中在 `config/theme.json`。
 - `scripts/make_badge.py` 可重新生成中性徽标（改 `--brand` 换色）。
 
+[1.1.1]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.1.1
 [1.1.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.1.0
 [1.0.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.0.0
