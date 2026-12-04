@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "title": "超导临界温度与能隙的关系",
+    "subtitle": "从 BCS 能隙方程到临界场：一个可手调的 LaTeX 幻灯片引擎",
+    "author": "课题组组会",
+    "institute": "",
+    "date": "2026 年 11 月"
+  },
+  "pages": [
+    {
+      "kind": "cover",
+      "notes": "开场：一句话说清这页要回答什么。"
+    },
+    {
+      "kind": "content",
+      "title": "临界温度由能隙与玻尔兹曼常数共同决定",
+      "notes": "指路：先给结论式，再展开符号含义。",
+      "blocks": [
+        {
+          "id": "A1",
+          "type": "text",
+          "w": 84,
+          "text": "临界温度 $T_{\\mathrm{c}}$ 由能隙 $\\Delta$ 与玻尔兹曼常数 $k_{\\mathrm{B}}$ 共同决定：当温度趋近 $T_{\\mathrm{c}}$ 时，能隙连续趋于零。这里的关键是 **能隙比取 3.53**，这正是弱耦合极限的直接后果。"
+        },
+        {
+          "id": "B1",
+          "type": "image",
+          "w": 52,
+          "h": 34,
+          "path": "figures/fig1.png",
+          "caption": "能隙随约化温度单调下降，在 $T_{\\mathrm{c}}$ 处归零"
+        },
+        {
+          "id": "C1",
+          "type": "formula",
+          "w": 84,
+          "tex": "T_{\\mathrm{c}}=\\frac{2\\Delta}{k_{\\mathrm{B}}\\ln 2}\\Big|_{x\\to 0}"
+        },
+        {
+          "id": "E1",
+          "type": "note",
+          "w": 146,
+          "text": "注：$T_{\\mathrm{c}}$ 的取值依赖能隙比 $2\\Delta/k_{\\mathrm{B}}T_{\\mathrm{c}}$，本例取 BCS 弱耦合值 3.53。"
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "title": "由自由能极值可导出临界场与能隙的解析关系",
+      "notes": "推导只给结论与关键一步，细节放备查。",
+      "blocks": [
+        {
+          "id": "A1",
+          "type": "text",
+          "w": 146,
+          "text": "由 Ginzburg--Landau 自由能对序参量求极值，可得临界场 $H_{\\mathrm{c}}$ 与能隙的关系。两边同乘 $2\\mu_0$ 后取平方根，即得下式；式中 $\\mu_0$ 为真空磁导率，推导假设各向同性、弱耦合极限。"
+        },
+        {
+          "id": "C1",
+          "type": "formula",
+          "w": 146,
+          "tex": "H_{\\mathrm{c}}=\\sqrt{\\frac{2}{\\mu_0}\\,\\frac{\\Delta^2}{4k_{\\mathrm{B}}T_{\\mathrm{c}}}}=\\frac{\\Delta}{\\sqrt{2\\mu_0 k_{\\mathrm{B}}T_{\\mathrm{c}}}}"
+        },
+        {
+          "id": "D1",
+          "type": "table",
+          "w": 146,
+          "caption": "三组样品的能隙与临界温度实测值",
+          "header_rows": 1,
+          "colspec": "lccc",
+          "rows": [
+            [
+              "样品",
+              "$x$",
+              "$\\Delta$ (meV)",
+              "$T_{\\mathrm{c}}$ (K)"
+            ],
+            [
+              "A",
+              "0.05",
+              "1.2",
+              "12.1"
+            ],
+            [
+              "B",
+              "0.11",
+              "2.4",
+              "18.7"
+            ],
+            [
+              "C",
+              "0.23",
+              "3.6",
+              "26.4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "thanks",
+      "title": "Thanks!"
+    }
+  ]
+}

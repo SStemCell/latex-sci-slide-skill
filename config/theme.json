@@ -1,0 +1,73 @@
+{
+  "_说明": "scislide 模板参数。单位：长度 mm，字号 pt（LaTeX 的 pt，与 \\fontsize 一致）。",
+  "canvas": {
+    "width_mm": 160.0,
+    "height_mm": 90.0
+  },
+  "layout": {
+    "_说明": "标题栏 0~7mm；右上角徽标下沿约 14mm；正文区必须从徽标下面开始，否则首行会被徽标压住。",
+    "header_h": 7.0,
+    "body_top": 15.0,
+    "body_bottom": 81.5,
+    "margin_x": 7.0,
+    "body_gap": 3.2,
+    "para_gap": 2.0
+  },
+  "logo": {
+    "_说明": "右上角徽标：深蓝圆底 + 浅蓝环 + 白色图形，已预合成为一张 PNG（900px），LaTeX 只负责放置。换成你单位/课题组的标记时，保持圆形、透明底、边长 ≥ 600px 即可。",
+    "file": "pic/mark_navy.png",
+    "diameter_mm": 12.5,
+    "right_mm": 5.0,
+    "top_mm": 1.5,
+    "show": true
+  },
+  "fonts": {
+    "_说明": "按顺序取第一个系统里装了的字体；最后一项无条件使用。换字体只改这里，不用动 tex.py。",
+    "cjk": ["KaiTi", "Kaiti SC", "STKaiti", "Noto Serif CJK SC", "Source Han Serif SC"],
+    "latin": ["Times New Roman", "TeX Gyre Termes", "Liberation Serif"],
+    "math": ["TeX Gyre Termes Math", "Latin Modern Math"]
+  },
+  "sizes": {
+    "_说明": "全篇唯一一套字号。16:9 的 160×90mm 画布上，正文 11.5pt 与 PPT 24pt 的视觉占比相当。",
+    "title": 13.0,
+    "body": 11.5,
+    "table": 9.0,
+    "note": 7.5,
+    "formula": 11.5,
+    "section": 22.0,
+    "thanks": 40.0,
+    "cover_title": 20.0,
+    "cover_sub": 12.0,
+    "range": {
+      "title": [12.0, 16.0],
+      "body": [10.0, 13.0],
+      "table": [7.5, 10.5],
+      "note": [6.5, 9.0]
+    }
+  },
+  "line": {
+    "_说明": "行距倍数。正文 1.42，表格 1.15。",
+    "body": 1.42,
+    "table": 1.15,
+    "note": 1.28
+  },
+  "colors": {
+    "ink": "1A1A1A",
+    "ink_soft": "5A5A5A",
+    "ink_faint": "8A94A6",
+    "accent": "C00000",
+    "brand": "3434B4",
+    "table_head_bg": "F3F6FC"
+  },
+  "table": {
+    "rule_top_pt": 1.2,
+    "rule_mid_pt": 0.6,
+    "rule_bottom_pt": 1.2,
+    "arraystretch": 1.15
+  },
+  "math": {
+    "_说明": "数学排版（按 APS/PRL 约定，见 references/math-style.md）",
+    "scale": 0.94,
+    "ecglue": 0.18
+  }
+}

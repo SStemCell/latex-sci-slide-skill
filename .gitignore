@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 示例工程与编译产物（由 init 生成，不入库）
+/demo/
+out/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.texsrc.json
+.pdfsrc.json
+
+# 本机编辑器配置（含绝对路径，不入库）
+tools/editor/prefs.json
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini

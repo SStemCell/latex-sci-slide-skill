@@ -1,0 +1,26 @@
+%% 坐标标定最小样例：验证 textblock* 的 (x,y) 是否等于页面左上角起算的毫米坐标。
+%%
+%% 编译（在仓库根目录；TEXINPUTS 指向 template 才能找到 scislide.sty）：
+%%   Windows : set TEXINPUTS=template; && xelatex -output-directory=template/calib template/calib/c.tex
+%%   macOS/Linux : TEXINPUTS=template: xelatex -output-directory=template/calib template/calib/c.tex
+%%
+%% 期望：第一个色块左上角落在 (0,0)，第二个落在 (20,10)，文字基线起点与 (10,30) 对齐
+%%       （实测误差 0）。仓库里的 c.pdf 就是这条命令的产物。
+\documentclass[aspectratio=169]{beamer}
+\usepackage{ctex,hyperref}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{scislide}
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\AtBeginSection[]{}
+\author{calibration}\title{calibration}\institute{}\date{}
+\begin{document}
+\begin{frame}{calibration}
+\begin{textblock*}{40mm}(0mm,0mm)\rule{10mm}{4mm}\end{textblock*}
+\begin{textblock*}{40mm}(20mm,10mm)\rule{20mm}{4mm}\end{textblock*}
+\begin{textblock*}{60mm}(10mm,30mm){\fontsize{10}{12}\selectfont 文字位置基准}\end{textblock*}
+\end{frame}
+\end{document}

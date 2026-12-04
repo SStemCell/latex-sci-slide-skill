@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile
+        run: python -m compileall -q deck.py scislide_tex tools
+
+      - name: Validate JSON
+        run: |
+          python - <<'PY'
+          import json
+          for p in ("config/theme.json", "examples/demo.json"):
+              json.load(open(p, encoding="utf-8"))
+              print("ok", p)
+          PY
+
+      - name: Scaffold a project
+        run: python deck.py init demo
+
+      - name: Serialize deck.json -> deck.tex (no PDF)
+        run: python -c "from scislide_tex import build as B; B.build('demo', do_pdf=False)"
+
+      - name: Sanity check layout
+        run: python deck.py check demo
+
+      - name: Ensure template is copied and valid
+        run: |
+          test -f demo/scislide.sty
+          test -f demo/pic/mark_navy.png
+          grep -q 'definecolor{scibrand}' demo/scislide.sty
