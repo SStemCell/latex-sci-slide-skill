@@ -17,7 +17,8 @@ input,select,textarea{font:inherit;color:var(--ink);background:#14161b;border:1p
 textarea{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.5;resize:vertical}
 input[type=checkbox]{width:auto}input[type=color]{padding:0;height:26px;width:34px}
 .app{display:grid;grid-template-columns:196px 1fr 340px;grid-template-rows:44px 1fr auto;height:100vh}
-header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+#proj{min-width:0;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header .ttl{font-weight:600}header .sp{flex:1}header .st{color:var(--dim);font-size:12px}
 aside.pages{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:8px}
 .pg{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--dim);margin-bottom:4px}
@@ -59,8 +60,10 @@ linear-gradient(to bottom,#eef1f6 0 1px,transparent 1px) 0 0/10mm 10mm}
 aside.insp{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:10px 12px}
 .sec{margin-bottom:14px}.sec h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;color:var(--dim2);font-weight:600;text-transform:uppercase}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.fld{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.fld{display:flex;align-items:center;gap:6px;margin-bottom:6px;min-width:0}
 .fld label{width:44px;color:var(--dim);font-size:12px;flex:none}.fld .u{color:var(--dim2);font-size:11px;flex:none}
+/* 输入框必须能被压缩：width:100% 会把 label 的 44px 一起撑出去，右侧文字被裁 */
+.fld input,.fld select{width:auto;flex:1;min-width:0}
 .fld.w label{width:56px}
 .seg{display:flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0;flex:1;padding:3px 0;background:transparent;color:var(--dim)}

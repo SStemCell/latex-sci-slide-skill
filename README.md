@@ -6,6 +6,7 @@
 > 套模板出稿，不折腾设计；公式、三线表、矢量图、图注编号全部原生排版。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-1.1.2-blue)](https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.1.2)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](https://www.python.org/)
 [![LaTeX](https://img.shields.io/badge/engine-xelatex-008080.svg)](https://tug.org/texlive/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -117,18 +118,34 @@ python deck.py check demo     # 越界 / 重叠 / 压标题栏
 
 ## 安装
 
-### 作为 AI 技能（推荐）
+### 把下面这段直接发给 AI（推荐）
 
-```bash
-git clone git@github.com:SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
-# 或 Claude Code
-git clone git@github.com:SStemCell/latex-sci-slide-skill.git ~/.claude/skills/latex-sci-slide
+复制整段发给你的 AI 助手，它会自己装好并验证：
+
+```text
+请帮我安装 latex-sci-slide 技能（LaTeX 学术汇报模板），装 main 分支（发布版）：
+
+1. git clone --branch main --depth 1 https://github.com/SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
+   （用 Claude Code 的话，装到 ~/.claude/skills/latex-sci-slide）
+2. 确认 SKILL.md 里的 version 是 1.1.2；不是就停下来告诉我
+3. pip install -r requirements.txt
+4. 检查 xelatex --version；没有就告诉我怎么装 TeX Live（含 ctex / beamer / textpos / unicode-math / booktabs）
+5. 验证：python deck.py init /tmp/slide-demo && python deck.py build /tmp/slide-demo && python deck.py check /tmp/slide-demo
+6. 回报：技能路径、版本号、验证结果（页数、有无告警）
 ```
 
-客户端读取根目录的 `SKILL.md`，下次会话即可被自动加载。之后在任意会话里说
-「用 latex-sci-slide 做个组会汇报」即可。
+装好后在任意会话里说「用 latex-sci-slide 做个组会汇报」即可触发。
 
-### 作为命令行工具
+### 分支说明
+
+| 分支 | 用途 | 说明 |
+|---|---|---|
+| `main` | **发布版**（默认装这个） | 当前 `v1.1.2`，只放验证过的稳定版本 |
+| `dev` | 开发版 | 新功能先进这里，可能不稳定；想试新东西再装它 |
+
+想装开发版，把上面第 1 步的 `--branch main` 改成 `--branch dev`。
+
+### 手动安装
 
 ```bash
 git clone git@github.com:SStemCell/latex-sci-slide-skill.git
