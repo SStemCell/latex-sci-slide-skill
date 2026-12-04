@@ -4,4 +4,4 @@
 入口：`python deck.py <init|serve|build|check|outline> <项目目录>`
 """
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
