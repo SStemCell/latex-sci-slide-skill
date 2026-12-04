@@ -2,6 +2,23 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.2] — 2026-12-04
+
+### 安装方式
+
+- README 改为「把一段提示词发给 AI」，由 AI 自己 clone、装依赖、验证并回报；默认装 `main`（发布版）。
+- 补分支说明表：`main` = 发布版（当前 v1.1.2），`dev` = 开发版。
+- 不再使用 GitHub Releases：`main` + tag 即发布版，CHANGELOG 记录版本；相关链接改指 tag 树。
+
+### 工作台
+
+- 修复检查器输入框溢出面板：`width:100%` 会把 label 的 44px 一起撑出去，导致右侧文字被裁。
+- 修复顶栏在窄窗口下溢出（项目名可省略号收缩，"打开 PDF" 不再被切）。
+
+### 截图
+
+- `docs/screenshot-workbench.png` / `docs/screenshot-content.png` 换为 1920×869 实机截图。
+
 ## [1.1.1] — 2026-12-04
 
 ### 文档
@@ -64,6 +81,7 @@
 - 主题色、徽标、字体、字号、版心集中在 `config/theme.json`。
 - `scripts/make_badge.py` 可重新生成中性徽标（改 `--brand` 换色）。
 
-[1.1.1]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.1.1
-[1.1.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.1.0
-[1.0.0]: https://github.com/SStemCell/latex-sci-slide-skill/releases/tag/v1.0.0
+[1.1.2]: https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.1.2
+[1.1.1]: https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.1.1
+[1.1.0]: https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.1.0
+[1.0.0]: https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.0.0

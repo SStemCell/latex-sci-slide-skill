@@ -6,6 +6,7 @@
 > Fixed look, native equations, three-line tables, vector figures — no design work required.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![version](https://img.shields.io/badge/version-1.1.2-blue)](https://github.com/SStemCell/latex-sci-slide-skill/tree/v1.1.2)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](https://www.python.org/)
 [![LaTeX](https://img.shields.io/badge/engine-xelatex-008080.svg)](https://tug.org/texlive/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -126,17 +127,32 @@ If `check` fails, do not ship. `out/deck.tex` is a complete, standalone LaTeX so
 
 ## Install
 
-### As an AI skill (recommended)
+### Paste this into your AI assistant (recommended)
 
-```bash
-git clone git@github.com:SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
-# or Claude Code
-git clone git@github.com:SStemCell/latex-sci-slide-skill.git ~/.claude/skills/latex-sci-slide
+```text
+Please install the latex-sci-slide skill (LaTeX slides for science talks), main branch (release):
+
+1. git clone --branch main --depth 1 https://github.com/SStemCell/latex-sci-slide-skill.git ~/.workbuddy/skills/latex-sci-slide
+   (for Claude Code use ~/.claude/skills/latex-sci-slide)
+2. Check that version in SKILL.md is 1.1.2; if not, stop and tell me
+3. pip install -r requirements.txt
+4. Check xelatex --version; if missing, tell me how to install TeX Live with ctex / beamer / textpos / unicode-math / booktabs
+5. Verify: python deck.py init /tmp/slide-demo && python deck.py build /tmp/slide-demo && python deck.py check /tmp/slide-demo
+6. Report back: install path, version, verification result (page count, warnings)
 ```
 
-The client reads `SKILL.md` at the repository root; it is picked up on the next session.
+Then just say "use latex-sci-slide to build my group-meeting deck" in any session.
 
-### As a CLI
+### Branches
+
+| Branch | Purpose | Notes |
+|---|---|---|
+| `main` | **release** (install this) | currently `v1.1.2`, only validated versions |
+| `dev` | development | new features land here first, may be unstable |
+
+To try the development version, change `--branch main` to `--branch dev` in step 1.
+
+### Manual install
 
 ```bash
 git clone git@github.com:SStemCell/latex-sci-slide-skill.git

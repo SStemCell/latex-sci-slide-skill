@@ -42,7 +42,9 @@ git checkout dev
 2. `docs/preview-*.png` 用新构建的页面覆盖（外观有变时）
 3. 版本号三处同步 + `CHANGELOG.md` 有对应小节
 4. `git merge --no-ff dev` 到 `main`，打 tag 并推送
-5. GitHub 上建 Release，正文粘贴 CHANGELOG 对应小节，可附 `demo/out/deck.pdf`
+
+本项目**不使用 GitHub Releases**：`main` 分支 + tag 就是发布版，README 顶部写当前版本号，
+CHANGELOG 记录每个版本改了什么。安装方默认 `git clone --branch main`。
 
 ## 双版同步：私有版 → 本地仓库 → 云端
 
